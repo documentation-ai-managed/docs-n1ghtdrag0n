@@ -1,0 +1,145 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in N1ghtDrag0n_.
+---
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for multiple users editing docs simultaneously
+- Introduced custom themes with support for your brand color `#3B82F6`
+- New export options including PDF and Markdown bundles
+
+## Improvements
+
+- Enhanced search with fuzzy matching and syntax highlighting in results
+- Optimized performance for large documentation sites (`<50ms` load times)
+- Better mobile responsiveness across all components
+
+## Bug Fixes
+
+- Fixed rendering issues with nested `{code blocks}` in MDX files
+- Resolved authentication token refresh loops in API calls
+- Corrected table alignment in dark mode
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "security"]}>
+
+## Security Fixes
+
+- Patched potential XSS vulnerabilities in user-generated content
+- Improved JWT token validation for API endpoints
+
+## Bug Fixes
+
+- Fixed crash when parsing invalid YAML frontmatter
+- Corrected link resolution for internal anchor targets like `#section-name`
+- Stabilized Mermaid diagram rendering with complex graphs
+
+## Improvements
+
+- Added keyboard shortcuts: `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for search
+- Reduced bundle size by 20% through tree-shaking
+
+</Update>
+
+<Update label="2024-08-01" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Initial release with full MDX documentation engine
+- Component library including `<Callout>`, `<Steps>`, and `<Update>`
+- Integrated API for programmatic doc generation at `https://api.example.com/docs`
+
+## Breaking Changes
+
+- Updated configuration format: Use `docsConfig` instead of `siteConfig`
+- Removed legacy `<Mermaid>` component syntax (use code blocks only)
+
+## Bug Fixes
+
+- Initial stability improvements for production use
+
+</Update>
+
+## Upgrading to v1.2.0
+
+<Callout kind="info">
+  Review breaking changes before upgrading. Test in a staging environment.
+</Callout>
+
+Follow these steps to upgrade N1ghtDrag0n_:
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Create a full backup of your documentation repository.
+
+    ```
+    git clone your-repo docs-backup
+    ```
+  </Step>
+  <Step title="Update Package" icon="package">
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install n1ghtdrag0n_@1.2.0
+    ````
+    ````bash
+    yarn add n1ghtdrag0n_@1.2.0
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Migrate Config" icon="settings">
+    Update your config to the new format:
+
+    ````javascript
+    // Old
+    const config = { siteConfig: {...} };
+
+    // New
+    const config = { docsConfig: {...} };
+    ````
+  </Step>
+  <Step title="Test and Deploy" icon="rocket">
+    Run tests and deploy:
+
+    ```
+    npm run build
+    npm run preview
+    ```
+  </Step>
+</Steps>
+
+## Upcoming in v1.3.0
+
+Preview what's coming next. Provide feedback on [GitHub](https://github.com/n1ghtdrag0n_/docs).
+
+<Columns cols={2}>
+  <Card title="AI-Powered Search" icon="zap" href="https://github.com/n1ghtdrag0n_/issues/123">
+    Semantic search with natural language queries.
+  </Card>
+  <Card title="Versioned Docs" icon="git-branch" href="https://github.com/n1ghtdrag0n_/issues/124">
+    Support multiple doc versions side-by-side.
+  </Card>
+  <Card title="Plugin System" icon="puzzle" href="https://github.com/n1ghtdrag0n_/issues/125">
+    Extend with custom components and integrations.
+  </Card>
+</Columns>
+
+<Expandable title="Migration Guide for Breaking Changes" default-open="false">
+
+If you encounter issues after upgrading from v1.0.0:
+
+<Tabs>
+  <Tab title="Config Migration" icon="settings">
+    Replace `{siteConfig}` with `{docsConfig}` in your root file.
+  </Tab>
+  <Tab title="Component Updates" icon="code">
+    Use triple-backtick `mermaid` blocks instead of old syntax.
+  </Tab>
+</Tabs>
+
+</Expandable>

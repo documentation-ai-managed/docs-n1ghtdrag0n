@@ -1,0 +1,147 @@
+---
+title: Core Concepts
+description: Learn the foundational principles and architecture of N1ghtDrag0n_ to maximize its potential.
+---
+
+## Overview
+
+N1ghtDrag0n_ organizes your project documentation into structured spaces. You manage content through pages that connect hierarchically, control access with roles, and follow a clear lifecycle workflow. Master these concepts to build scalable, collaborative docs.
+
+## Key Concepts
+
+<Columns cols={2}>
+  <Card title="Documentation Spaces" icon="folder" href="#documentation-spaces">
+    Group related pages into isolated environments for projects or teams.
+  </Card>
+  <Card title="Page Structures" icon="layout" href="#page-structures">
+    Nest and link pages to create intuitive navigation trees.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Assign roles to control who views, edits, or publishes content.
+  </Card>
+  <Card title="Lifecycle Workflow" icon="git-branch" href="#lifecycle-workflow">
+    Follow steps from draft to live for efficient content management.
+  </Card>
+</Columns>
+
+## Documentation Spaces
+
+Documentation spaces act as containers for your pages. Create a space for each project, like `project-alpha-docs` or `team-beta-handbook`. Each space maintains its own pages, settings, and permissions.
+
+Use the API to create a space:
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/spaces', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+    body: JSON.stringify({
+      name: 'project-docs',
+      description: 'Documentation for Project Alpha'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/spaces \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"name": "project-docs", "description": "Documentation for Project Alpha"}'
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Limit spaces to 50 per account to avoid fragmentation.
+</Callout>
+
+## Page Structures and Relationships
+
+Pages form a tree structure. Parent pages contain children, creating hierarchies like `/introduction` → `/quickstart` → `/authentication`. Use slugs for clean URLs and relationships for cross-links.
+
+```mermaid
+graph TD
+    A[Root Space] --> B[Introduction]
+    B --> C[Quickstart]
+    B --> D[Concepts]
+    C --> E[Installation]
+    D --> F[Permissions]
+    D --> G[Workflows]
+```
+
+Link pages with markdown: `[Quickstart](/quickstart)`.
+
+## Permissions and User Roles
+
+Control access at space and page levels. Roles determine capabilities.
+
+| Role       | View | Edit | Publish | Admin |
+|------------|------|------|---------|-------|
+| Viewer     | ✅   | ❌   | ❌      | ❌    |
+| Editor     | ✅   | ✅   | ❌      | ❌    |
+| Publisher  | ✅   | ✅   | ✅      | ❌    |
+| Owner      | ✅   | ✅   | ✅      | ✅    |
+
+<ParamField path="user_id" param-type="string" required="true">
+  ID of the user to assign role.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token with admin scope.
+</ParamField>
+
+## Lifecycle Workflow
+
+Manage docs through a structured process.
+
+<Steps>
+  <Step title="Draft" icon="edit-3">
+    Create and edit pages in draft mode.
+  </Step>
+  <Step title="Review" icon="eye">
+    Share for team feedback.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Promote to live. Use API:
+    
+````javascript
+await fetch('https://api.example.com/v1/pages/{slug}/publish', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+});
+````
+  </Step>
+  <Step title="Archive" icon="archive">
+    Deprecate old versions.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Workflow Customization" default-open="false">
+  Integrate webhooks for CI/CD:
+  
+  <Tabs>
+    <Tab title="GitHub Actions" icon="github">
+````yaml
+name: Publish Docs
+on: push
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -X POST https://api.example.com/v1/pages/publish \
+          -H "Authorization: Bearer ${{ secrets.API_KEY }}"
+````
+    </Tab>
+    <Tab title="GitLab CI" icon="git-branch">
+````yaml
+publish:
+  script:
+    - curl -X POST "https://api.example.com/v1/pages/publish"
+      -H "Authorization: Bearer $API_KEY"
+````
+    </Tab>
+  </Tabs>
+</Expandable>
+
+<Callout kind="info">
+  Regularly audit permissions to maintain security.
+</Callout>

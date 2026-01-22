@@ -1,0 +1,112 @@
+---
+title: Introduction to N1ghtDrag0n_
+description: Discover N1ghtDrag0n_, your default documentation space for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+N1ghtDrag0n_ provides a centralized hub for your project documentation. You create, organize, and publish docs effortlessly with built-in MDX support and version control. Customize your space with the brand color `#3B82F6` for a professional look.
+
+<Callout kind="info">
+  Start by connecting your repository to enable automatic syncs and collaborative editing.
+</Callout>
+
+## Key Features
+
+N1ghtDrag0n_ streamlines documentation workflows with powerful tools.
+
+<Columns cols={3}>
+  <Card title="MDX Components" icon="code" href="#mdx-components">
+    Build rich pages using components like `<Callout>`, `<Steps>`, and `<Tabs>`.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track changes with changelog integration and rollback capabilities.
+  </Card>
+  <Card title="Custom Styling" icon="palette" href="#styling">
+    Apply your brand color `#3B82F6` across themes and UI elements.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://n1ghtdrag0n_.example.com/register` with your email.
+  </Step>
+  <Step title="Connect Repo" icon="git-commit">
+    Link your GitHub or GitLab repository for seamless documentation sync.
+  </Step>
+  <Step title="Publish First Doc" icon="upload">
+    Write your first MDX file and deploy with one click.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="npm,yarn">
+  ```bash
+  npm install n1ghtdrag0n_ --save-dev
+  ```
+  ```bash
+  yarn add n1ghtdrag0n_ --dev
+  ```
+</CodeGroup>
+
+## Navigation Guide
+
+Explore the dashboard efficiently.
+
+<Tabs>
+  <Tab title="Docs" icon="book-open">
+    Manage pages, search content, and preview changes live.
+  </Tab>
+  <Tab title="Settings" icon="settings">
+    Configure webhooks, integrations, and custom domains.
+  </Tab>
+  <Tab title="Analytics" icon="bar-chart-3">
+    View page views and engagement metrics.
+  </Tab>
+</Tabs>
+
+## Brand Color and Styling Guidelines
+
+Incorporate `#3B82F6` for primary elements.
+
+<Expandable title="CSS Customization Example" default-open="true">
+  Add this to your global styles:
+
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+    --brand-primary-hover: #2563EB;
+  }
+
+  .header {
+    background-color: var(--brand-primary);
+    color: white;
+  }
+
+  button {
+    border: 1px solid var(--brand-primary);
+  }
+
+  button:hover {
+    background-color: var(--brand-primary-hover);
+  }
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Use the brand color sparingly for accents to maintain readability.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Dive into advanced setup and integrations.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your documentation space.
+  </Card>
+</Columns>

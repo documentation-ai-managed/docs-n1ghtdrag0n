@@ -1,0 +1,130 @@
+---
+title: Quickstart Guide
+description: Set up your N1ghtDrag0n_ account and create your first documentation space in minutes.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, or Safari)
+- An email address for account verification
+- Optional: GitHub account for version control integration
+</Callout>
+
+## Sign Up for N1ghtDrag0n_
+
+Create your account in under a minute.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Navigate to [https://app.n1ghtdrag0n_.com](https://app.n1ghtdrag0n_.com) and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and complete the CAPTCHA.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click it to activate your account.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Use a strong password. Enable two-factor authentication later in your [account settings](/authentication).
+</Callout>
+
+## Create Your First Documentation Space
+
+Once logged in, set up a new space for your project.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click **New Space** in the dashboard and enter a name like `MyProjectDocs`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Select your preferred theme color (`#3B82F6`) and enable public access if needed.
+  </Step>
+  <Step title="Save and Enter" icon="check-circle">
+    Save the space. You'll land in the editor interface.
+  </Step>
+</Steps>
+
+## Add and Edit Your First Document
+
+Start authoring content right away.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+    Use the WYSIWYG editor for quick markdown. Type your content and preview live.
+    
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Visual+Editor"
+      alt="N1ghtDrag0n_ visual editor interface"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Markdown Mode" icon="code">
+    Switch to markdown for advanced formatting.
+    
+````markdown
+# Welcome to MyProjectDocs
+
+## Overview
+
+This space organizes all project documentation.
+
+## Quick Links
+
+- [Installation Guide](/installation)
+- [API Reference](/api)
+````
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Embed N1ghtDrag0n_ docs in your app
+const embedUrl = 'https://app.n1ghtdrag0n_.com/spaces/MyProjectDocs/embed';
+iframe.src = embedUrl;
+```
+```python
+# Python example for API access
+import requests
+response = requests.get(
+  'https://api.n1ghtdrag0n_.com/spaces/MyProjectDocs',
+  headers={'Authorization': 'Bearer YOUR_API_KEY'}
+)
+print(response.json())
+```
+</CodeGroup>
+
+## Navigate the Interface
+
+Familiarize yourself with key areas:
+
+| Section | Purpose | Shortcut |
+|---------|---------|----------|
+| Sidebar | Spaces and docs list | `Ctrl+B` |
+| Editor | Write and preview | `Ctrl+E` |
+| Preview | Live rendering | `Ctrl+P` |
+| Settings | Theme and export | Gear icon |
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and OAuth.
+  </Card>
+  <Card title="Advanced Editing" icon="edit-3" href="/guides/editing">
+    Master components and custom layouts.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations">
+    Connect GitHub, Slack, and more.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+- **Editor not loading?** Clear browser cache and reload.
+- **Spaces not syncing?** Check your internet connection.
+- Need help? Visit the [help center](/help-center).
+</Expandable>

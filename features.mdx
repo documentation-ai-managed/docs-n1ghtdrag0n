@@ -1,0 +1,138 @@
+---
+title: Core Features
+description: Explore the essential capabilities of N1ghtDrag0n_ for streamlined project documentation.
+---
+
+## Overview
+
+N1ghtDrag0n_ provides powerful tools to manage your project documentation efficiently. You organize content into intuitive hierarchies, collaborate seamlessly with teams, search across documents quickly, and customize your doc spaces to match your workflow. These features ensure your documentation stays current and accessible.
+
+<Columns cols={2}>
+  <Card title="Document Hierarchies" icon="layers" href="#document-organization">
+    Build nested structures for complex projects.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Share and edit docs with role-based access.
+  </Card>
+  <Card title="Advanced Search" icon="search" href="#search">
+    Find content instantly with filters and queries.
+  </Card>
+  <Card title="Space Customization" icon="settings" href="#customization">
+    Tailor layouts, themes, and permissions.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchies
+
+Create structured documentation using folders, pages, and subpages. You nest content to reflect your project's architecture, making navigation intuitive.
+
+```mermaid
+graph TD
+    A[Root Space] --> B[Docs Folder]
+    B --> C[API Reference]
+    C --> D[Endpoints]
+    B --> E[Guides]
+    E --> F[Quickstart]
+    Root --> G[Changelog]
+```
+
+<Steps>
+  <Step title="Create Hierarchy" icon="folder">
+    Start a new space and add top-level folders.
+  </Step>
+  <Step title="Nest Pages">
+    Drag pages into subfolders to build depth.
+  </Step>
+  <Step title="Reorder">
+    Use the sidebar to rearrange for logical flow.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Limit nesting to three levels for optimal readability.
+</Callout>
+
+## Collaboration and Sharing Options
+
+Invite team members and control access levels. You share public links or restrict views to authenticated users.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Send invites via email with roles like Viewer or Editor.
+
+    <CodeGroup tabs="API,CLI">
+    ````javascript
+    // POST to https://api.example.com/v1/invites
+    const response = await fetch('https://api.example.com/v1/invites', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${YOUR_TOKEN}` },
+      body: JSON.stringify({
+        email: 'team@company.com',
+        role: 'editor'
+      })
+    });
+    ````
+    ````bash
+    n1ghtdrag0n_ invite team@company.com --role editor --token YOUR_TOKEN
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Public Links" icon="link">
+    Generate shareable URLs for read-only access.
+
+    Set expiration dates and password protection for security.
+  </Tab>
+</Tabs>
+
+## Search and Filtering Tools
+
+Locate documents using full-text search, tags, and advanced filters. You query by content, metadata, or custom fields.
+
+<ParamField query="q" param-type="string" required="true">
+  Search term matching titles and body text.
+</ParamField>
+
+<ParamField query="tags" param-type="array" required="false">
+  Filter by document tags like `api` or `guide`.
+</ParamField>
+
+Example query: `https://api.example.com/v1/search?q=authentication&tags=api`
+
+<Callout kind="info">
+  Use quotes for exact phrases: `"user authentication"`.
+</Callout>
+
+## Customization of Doc Spaces
+
+Tailor your spaces with themes, layouts, and permissions. Apply the brand color `#3B82F6` for a professional look.
+
+<Expandable title="Advanced Theme Config" default-open="false">
+  Edit your space settings:
+
+  ````json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "layout": "sidebar-right"
+    },
+    "permissions": {
+      "publicRead": false,
+      "editors": ["user1@company.com"]
+    }
+  }
+  ````
+</Expandable>
+
+<Steps>
+  <Step title="Apply Theme">
+    Go to Space Settings > Appearance.
+  </Step>
+  <Step title="Set Permissions">
+    Define roles under Access Control.
+  </Step>
+  <Step title="Preview Changes">
+    Toggle live preview before saving.
+  </Step>
+</Steps>
+
+These core features empower you to maintain scalable, collaborative documentation. Start by organizing your first space today.
